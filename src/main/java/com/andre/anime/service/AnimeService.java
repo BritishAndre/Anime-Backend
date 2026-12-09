@@ -59,9 +59,6 @@ public class AnimeService {
         return toResponse(saved);
     }
 
-    // Cambia SOLO il preferito, senza toccare gli altri campi.
-    // Riceve il valore da impostare (true/false) invece di "invertire" quello attuale:
-    // così se arrivano due clic uguali il risultato è sempre lo stesso.
     public AnimeResponse setFavorite(Long id, boolean favorite) {
         Anime anime = animeRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Anime not found"));
